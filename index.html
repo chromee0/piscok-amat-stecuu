@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piscok Amat Stecu | Order Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="iphone-mockup">
+        <div class="logo-container">
+            <div class="logo-circle">
+                <img src="logo_piscok_amat_stecuu-removebg-preview.png" alt="Logo Piscok Amat Stecu">
+            </div>
+        </div>
+
+        <header>
+            <h1>Piscok Amat Stecu ✨</h1>
+            <p>Manis, Lumer, Bikin Nagih! 🤤</p>
+        </header>
+
+        <div class="poster-wrapper">
+            <img src="poster piscok amat.png" alt="Poster Piscok" class="main-poster">
+            <div class="price-badge">
+                Only <br> <strong>Rp 10.000 / 7 pcs</strong> 🏷️
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="divider">
+                <span>PESAN SEKARANG</span>
+            </div>
+
+            <div class="input-group">
+                <div class="input-field">
+                    <input type="text" id="nama" placeholder="Nama Kamu 👤" required>
+                </div>
+
+                <div class="input-field">
+                    <input type="number" id="jumlah" placeholder="Jumlah Bungkus (Per 7pcs) 📦" oninput="hitungTotal()" required>
+                </div>
+            </div>
+
+            <div class="total-display">
+                Total Harga: <span id="total-harga">Rp 0</span>
+            </div>
+
+            <button onclick="kirimWA()" class="btn-wa">
+                Pesan Sekarang via WA 🍫
+            </button>
+        </div>
+
+        <footer>
+            Made with 🍫 by <strong>Piscok Amat Stecu</strong>
+        </footer>
+    </div>
+
+    <script>
+        function hitungTotal() {
+            const jumlah = document.getElementById('jumlah').value;
+            const total = jumlah * 10000;
+            document.getElementById('total-harga').innerText = "Rp " + total.toLocaleString('id-ID');
+        }
+
+        function kirimWA() {
+            const nama = document.getElementById('nama').value;
+            const jumlah = document.getElementById('jumlah').value;
+            const total = jumlah * 10000;
+            const nomorWA = "6283849093278";
+
+            if (!nama || !jumlah || jumlah <= 0) {
+                alert("Kak, isi nama dan jumlah pesanan yang benar dulu ya! 😊");
+                return;
+            }
+
+            const pesan = `Halo Min! %0A%0ASaya mau pesan *Piscok Amat Stecu* dong!%0A%0A*Detail Pesanan:*%0A------------------------%0A👤 Nama: ${nama}%0A📦 Jumlah: ${jumlah} Bungkus%0A💰 Total: Rp ${total.toLocaleString('id-ID')}%0A------------------------%0ADitunggu ya kak, makasih!`;
+            window.open(`https://wa.me/${nomorWA}?text=${pesan}`, '_blank');
+        }
+    </script>
+</body>
+</html>
